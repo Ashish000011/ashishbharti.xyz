@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashish Bharti · Covering arrays</title>
+<meta name="description" content="Ashish Bharti, MCA student at NIT Tiruchirappalli, India. Research on covering arrays: new record-size arrays accepted into the public Covering Array Tables, an open dataset, and a paper in preparation.">
+<meta name="author" content="Ashish Bharti">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ashishbharti.xyz/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Ashish Bharti · Covering arrays">
+<meta property="og:description" content="MCA student at NIT Tiruchirappalli. Research on covering arrays: record-size arrays accepted into the public Covering Array Tables.">
+<meta property="og:url" content="https://ashishbharti.xyz/">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #1f1e1c;
+    --muted: #5f5b55;
+    --rule: #e3ded6;
+    --cell: #ece8e1;
+    --accent: #1a5a9e;
+    --accent-strong: #0f3d6e;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151515;
+      --fg: #e8e6e2;
+      --muted: #a9a49c;
+      --rule: #34322f;
+      --cell: #2a2927;
+      --accent: #8dbbf2;
+      --accent-strong: #c0dafa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 1.0625rem/1.65 var(--sans);
+  }
+  .page { max-width: 42rem; margin: 0 auto; padding: clamp(2rem, 7vw, 4.5rem) 1.25rem 2.5rem; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; }
+  h1 { font-size: clamp(2.1rem, 1.6rem + 2.2vw, 2.75rem); margin: 0 0 .5rem; letter-spacing: -.01em; }
+  h2 { font-size: 1.45rem; margin: 3rem 0 1rem; padding-bottom: .4rem; border-bottom: 1px solid var(--rule); }
+  h3 { font-size: 1.15rem; margin: 2rem 0 .6rem; }
+  p { margin: 0 0 1rem; }
+  abbr[title] { text-decoration: none; }
+  .lead { color: var(--muted); font-size: 1.06rem; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .links { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-weight: 500; }
+  .links li { margin: 0; }
+  ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+  li { margin: .6rem 0; }
+  li::marker { color: var(--muted); }
+  i.var { font-family: var(--serif); }
+  .example {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem;
+    margin: 1.5rem 0; padding: 1.1rem 1.25rem;
+    border: 1px solid var(--rule); border-radius: 10px;
+  }
+  .example table { border-collapse: separate; border-spacing: 4px; margin: -4px; }
+  .example th { font-weight: 600; font-size: .85rem; color: var(--muted); padding: 0 .35rem; }
+  .example td {
+    width: 2.3rem; height: 1.9rem; text-align: center; border-radius: 4px;
+    background: var(--cell); font-family: var(--mono); font-size: .95rem;
+  }
+  .example td.on { background: var(--accent); color: var(--bg); }
+  .example figcaption { flex: 1 1 15rem; color: var(--muted); font-size: .95rem; }
+  .note { color: var(--muted); font-size: .96rem; }
+  .url { overflow-wrap: anywhere; }
+  footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ashish Bharti",
+  "url": "https://ashishbharti.xyz/",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "National Institute of Technology Tiruchirappalli" },
+  "knowsAbout": "Covering arrays",
+  "sameAs": ["https://orcid.org/0009-0009-7228-8828", "https://github.com/Ashish000011"]
+}
+</script>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>Ashish Bharti</h1>
+  <p class="lead"><abbr title="Master of Computer Applications">MCA</abbr> student, Department of Computer Applications,
+    National Institute of Technology Tiruchirappalli (NIT Trichy), India</p>
+  <p>I work on <strong>covering arrays</strong>: small sets of tests that still try every combination of values
+    of any <i class="var">t</i> settings. They are used in software and hardware testing.</p>
+  <ul class="links">
+    <li><a href="https://github.com/Ashish000011" rel="me">GitHub</a></li>
+    <li><a href="https://orcid.org/0009-0009-7228-8828" rel="me">ORCID</a></li>
+    <li><a href="https://doi.org/10.5281/zenodo.25620745">Dataset</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</header>
+
+<main>
+<section aria-labelledby="research">
+  <h2 id="research">Research</h2>
+  <p>A covering array is a table of tests: each row is one test and each column one setting.
+    In a covering array of strength <i class="var">t</i>, every combination of values of any
+    <i class="var">t</i> columns appears in at least one row. Fewer rows mean fewer tests.</p>
+
+  <figure class="example">
+    <table>
+      <thead>
+        <tr><th scope="col">Test</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">2</th><td>0</td><td class="on">1</td><td class="on">1</td></tr>
+        <tr><th scope="row">3</th><td class="on">1</td><td>0</td><td class="on">1</td></tr>
+        <tr><th scope="row">4</th><td class="on">1</td><td class="on">1</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <figcaption>Three on/off settings A, B, C have 8 combinations, but these 4 tests already cover every pair:
+      for any two settings, all four value pairs 00, 01, 10, 11 appear. This is a covering array of strength 2.</figcaption>
+  </figure>
+
+  <p>For most sizes nobody knows the smallest possible array. The
+    <a href="https://coveringarraytools.org">Covering Array Tables</a> (coveringarraytools.org) keep the public
+    record of the best known ones, and check every new submission with their own programs before accepting it.</p>
+
+  <h3>Results, as of 26 December 2026</h3>
+  <ul>
+    <li><strong>427 new record covering arrays</strong>: each has fewer rows than the best previously known array
+      with the same strength, number of columns and number of values.</li>
+    <li><strong>275 of them are already accepted</strong> into the Covering Array Tables, after the table’s own
+      checks. The rest are under review.</li>
+    <li>All submissions are public:
+      <a href="https://github.com/chrispbsmolen/ca-tools/pulls?q=author%3AAshish000011">my pull requests</a>
+      to the table’s GitHub repository.</li>
+    <li>All the arrays are in an open dataset on Zenodo:
+      <a class="url" href="https://doi.org/10.5281/zenodo.25620745">doi.org/10.5281/zenodo.25620745</a></li>
+  </ul>
+
+  <h3>Paper</h3>
+  <p><cite>Sharing rows when symbols are removed: covering arrays on <i class="var">q</i>&#8202;&minus;&#8202;<i class="var">s</i>
+    symbols from covering perfect hash families.</cite> In preparation.</p>
+
+  <h3>Tools and AI use</h3>
+  <p>Search and construction programs in C and Node.js, and two independent checkers.</p>
+  <p class="note">This work was done with AI help, declared in every submission: Claude Code wrote most of the
+    programs and drafts, and Gemini wrote one checker and ran some searches. I chose the research direction and
+    made the decisions.</p>
+</section>
+
+<section aria-labelledby="contact">
+  <h2 id="contact">Contact</h2>
+  <p>Email: <a href="mailto:1thunder317@gmail.com">1thunder317@gmail.com</a></p>
+  <ul>
+    <li>GitHub: <a href="https://github.com/Ashish000011">github.com/Ashish000011</a></li>
+    <li>ORCID: <a class="url" href="https://orcid.org/0009-0009-7228-8828">https://orcid.org/0009-0009-7228-8828</a></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Last updated 26 December 2026.</p>
+</footer>
+
+</div>
+</body>
+</html>
